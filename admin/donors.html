@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Donors – LIFESAVER Admin</title>
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/admin.css">
+  <script>try{var t=localStorage.getItem('lifesaver-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body class="admin-body">
+  <div class="admin-shell">
+    <aside class="admin-sidebar" data-admin-sidebar>
+      <a href="/admin/dashboard.html" class="admin-sidebar-brand">
+        <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M14 2.5C14 2.5 5 12.2 5 18.2C5 23.1 9 26.5 14 26.5C19 26.5 23 23.1 23 18.2C23 12.2 14 2.5 14 2.5Z" fill="#DC2626"/>
+          <path d="M14 13.5V21.5M10 17.5H18" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <span>LIFESAVER</span>
+      </a>
+      <nav class="admin-nav" aria-label="Admin navigation">
+        <a href="/admin/dashboard.html">Dashboard</a>
+        <a href="/admin/donors.html" class="active">Donors</a>
+        <a href="/admin/requests.html">Blood &amp; Contact Requests</a>
+        <a href="/index.html">View Public Site</a>
+      </nav>
+      <div class="admin-sidebar-footer">
+        <span class="admin-user-label" data-admin-email>Admin</span>
+        <button type="button" class="btn btn-outline-light btn-sm" data-admin-logout style="width:100%;">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <button type="button" class="admin-mobile-toggle" data-admin-sidebar-toggle aria-label="Toggle admin navigation">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <h1 class="admin-topbar-title">Donor Management</h1>
+        </div>
+        <div class="admin-topbar-actions">
+          <button type="button" class="blood-lamp-btn" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"></button>
+          <a href="/api/admin?action=exportCsv&type=donors" class="btn btn-secondary btn-sm">Export CSV</a>
+        </div>
+      </header>
+
+      <main class="admin-content">
+        <div id="backend-mode-banner" class="alert hidden" role="status"></div>
+        <div id="admin-donors-feedback" class="alert hidden" role="alert"></div>
+
+        <section class="admin-panel">
+          <form id="admin-donors-filter" class="admin-toolbar" aria-label="Filter donor records">
+            <input name="search" type="search" class="form-control" placeholder="Search name, ID, or mobile">
+            <select name="bloodGroup" class="form-control" aria-label="Blood group filter">
+              <option value="">All Blood Groups</option>
+              <option value="A+">A+</option>
+              <option value="A-">A-</option>
+              <option value="B+">B+</option>
+              <option value="B-">B-</option>
+              <option value="AB+">AB+</option>
+              <option value="AB-">AB-</option>
+              <option value="O+">O+</option>
+              <option value="O-">O-</option>
+            </select>
+            <input name="city" type="text" class="form-control" placeholder="Filter by city">
+            <button type="submit" class="btn btn-primary btn-sm">Filter</button>
+            <button type="button" id="admin-donors-reset" class="btn btn-secondary btn-sm">Reset</button>
+          </form>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Donor ID</th>
+                  <th>Full Name</th>
+                  <th>Group</th>
+                  <th>Location</th>
+                  <th>Mobile</th>
+                  <th>Last Donation</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="admin-donors-body">
+                <tr><td colspan="8" class="text-muted">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="/js/admin.js"></script>
+</body>
+</html>

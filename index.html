@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LIFESAVER – Blood Donor Finder</title>
+  <meta name="description" content="Connect with blood donors and help save lives through a simple, private, and reliable platform.">
+  <meta property="og:title" content="LIFESAVER – Blood Donor Finder">
+  <meta property="og:description" content="Connect with blood donors and help save lives through a simple, private, and reliable platform.">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <script>try{var t=localStorage.getItem('lifesaver-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/index.html" class="brand-mark" aria-label="LIFESAVER Home">
+        <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M14 2.5C14 2.5 5 12.2 5 18.2C5 23.1 9 26.5 14 26.5C19 26.5 23 23.1 23 18.2C23 12.2 14 2.5 14 2.5Z" fill="#DC2626"/>
+          <path d="M14 13.5V21.5M10 17.5H18" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <span>LIFESAVER</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/index.html">Home</a>
+        <a href="/find-donors.html">Find Donors</a>
+        <a href="/register-donor.html">Become a Donor</a>
+        <a href="/blood-request.html">Blood Requests</a>
+        <a href="/about.html">About Us</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
+
+      <div class="header-action">
+        <button type="button" class="blood-lamp-btn" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"></button>
+        <a href="/admin/login.html" class="btn btn-secondary btn-sm">Admin Login</a>
+        <button type="button" class="mobile-menu-btn" data-mobile-toggle aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-nav" data-mobile-nav aria-label="Mobile navigation">
+      <a href="/index.html">Home</a>
+      <a href="/find-donors.html">Find Donors</a>
+      <a href="/register-donor.html">Become a Donor</a>
+      <a href="/blood-request.html">Blood Requests</a>
+      <a href="/about.html">About Us</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/admin/login.html">Admin Login</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-content">
+            <p class="hero-kicker">Emergency Blood Donor Network</p>
+            <h1 class="hero-title">Your One Donation Can Save a Life</h1>
+            <p class="hero-subtitle">Connect with blood donors and help save lives through a simple and reliable platform.</p>
+            <div class="hero-actions">
+              <a href="/find-donors.html" class="btn btn-primary">Find Blood Donors</a>
+              <a href="/register-donor.html" class="btn btn-secondary">Register as Donor</a>
+            </div>
+            <p class="hero-note">Privacy-first coordination: donor phone numbers, email addresses, and street details are never shown publicly.</p>
+            <div class="lifeline-divider" aria-hidden="true">
+              <svg class="lifeline-svg" viewBox="0 0 180 28">
+                <path class="lifeline-track" d="M0 14 H58 L66 14 L73 4 L81 24 L89 8 L96 18 L103 14 H180"/>
+                <path class="lifeline-pulse" d="M0 14 H58 L66 14 L73 4 L81 24 L89 8 L96 18 L103 14 H180"/>
+              </svg>
+              <span class="lifeline-caption">Voluntary care across India</span>
+            </div>
+          </div>
+          <div class="hero-media">
+            <img src="/src/assets/images/hero_blood_donation_1798507629409.jpg" alt="Smiling volunteer blood donor resting comfortably with a nurse in a sunlit modern clinic lounge" referrerpolicy="no-referrer">
+          </div>
+        </div>
+
+        <!-- Registered Donor Statistics (Live from BloodData) -->
+        <div class="kpi-strip" data-home-stats aria-label="Platform statistics">
+          <div class="kpi-item">
+            <p class="kpi-value" data-stat="totalDonors">0</p>
+            <p class="kpi-label">Registered donors</p>
+          </div>
+          <div class="kpi-item">
+            <p class="kpi-value" data-stat="availableDonors">0</p>
+            <p class="kpi-label">Currently available donors</p>
+          </div>
+          <div class="kpi-item">
+            <p class="kpi-value" data-stat="pendingRequests">0</p>
+            <p class="kpi-label">Active blood requests</p>
+          </div>
+          <div class="kpi-item">
+            <p class="kpi-value" data-stat="fulfilledRequests">0</p>
+            <p class="kpi-label">Fulfilled requests</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Blood Donation Awareness Section -->
+    <section class="section">
+      <div class="container">
+        <div class="split-grid">
+          <div class="media-frame">
+            <img src="/src/assets/images/awareness_care_hands_1798507630989.jpg" alt="Qualified nurse checking on a blood donor in a modern white clinical room" referrerpolicy="no-referrer">
+          </div>
+          <div>
+            <p class="section-kicker">Blood Donation Awareness</p>
+            <h2 class="section-title">Safe, voluntary donation supports emergency care every day</h2>
+            <p class="section-subtitle">Hospitals rely on timely blood supply for surgeries, trauma recovery, maternal care, and blood disorders. Registering as a consenting donor helps coordinators reach willing volunteers faster when every hour counts.</p>
+            <ul class="fact-list">
+              <li>
+                <strong>Simple screening before every donation</strong>
+                <span>Blood banks verify hemoglobin levels, vital signs, and medical history on site before collecting blood.</span>
+              </li>
+              <li>
+                <strong>Three ways to help from one visit</strong>
+                <span>Donated blood can be separated into red cells, platelets, and plasma to support different patient needs.</span>
+              </li>
+              <li>
+                <strong>Medical eligibility is always clinician-led</strong>
+                <span>Registration signals willingness to help only. Final eligibility must always be confirmed by qualified medical professionals and the hospital blood bank.</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Blood Group Information -->
+    <section class="section section-surface">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">Blood Group Information</p>
+          <h2 class="section-title">Compatibility guide and live donor availability</h2>
+          <p class="section-subtitle">Select any blood group below to search available consenting donors by location.</p>
+        </div>
+
+        <div class="blood-group-grid">
+          <a href="/find-donors.html?bloodGroup=A%2B" class="blood-card">
+            <div class="blood-card-head">
+              <span class="blood-symbol">A+</span>
+              <span class="blood-count" data-group-count="A+">0 donors</span>
+            </div>
+            <p class="blood-meta"><strong>Can give to:</strong> A+, AB+</p>
+            <p class="blood-meta"><strong>Can receive from:</strong> A+, A-, O+, O-</p>
+          </a>
+          <a href="/find-donors.html?bloodGroup=A-" class="blood-card">
+            <div class="blood-card-head">
+              <span class="blood-symbol">A-</span>
+              <span class="blood-count" data-group-count="A-">0 donors</span>
+            </div>
+            <p class="blood-meta"><strong>Can give to:</strong> A+, A-, AB+, AB-</p>
+            <p class="blood-meta"><strong>Can receive from:</strong> A-, O-</p>
+          </a>
+          <a href="/find-donors.html?bloodGroup=B%2B" class="blood-card">
+            <div class="blood-card-head">
+              <span class="blood-symbol">B+</span>
+              <span class="blood-count" data-group-count="B+">0 donors</span>
+            </div>
+            <p class="blood-meta"><strong>Can give to:</strong> B+, AB+</p>
+            <p class="blood-meta"><strong>Can receive from:</strong> B+, B-, O+, O-</p>
+          </a>
+          <a href="/find-donors.html?bloodGroup=B-" class="blood-card">
+            <div class="blood-card-head">
+              <span class="blood-symbol">B-</span>
+              <span class="blood-count" data-group-count="B-">0 donors</span>
+            </div>
+            <p class="blood-meta"><strong>Can give to:</strong> B+, B-, AB+, AB-</p>
+            <p class="blood-meta"><strong>Can receive from:</strong> B-, O-</p>
+          </a>
+          <a href="/find-donors.html?bloodGroup=AB%2B" class="blood-card">
+            <div class="blood-card-head">
+              <span class="blood-symbol">AB+</span>
+              <span class="blood-count" data-group-count="AB+">0 donors</span>
+            </div>
+            <p class="blood-meta"><strong>Can give to:</strong> AB+ only</p>
+            <p class="blood-meta"><strong>Can receive from:</strong> All blood groups</p>
+          </a>
+          <a href="/find-donors.html?bloodGroup=AB-" class="blood-card">
+            <div class="blood-card-head">
+              <span class="blood-symbol">AB-</span>
+              <span class="blood-count" data-group-count="AB-">0 donors</span>
+            </div>
+            <p class="blood-meta"><strong>Can give to:</strong> AB+, AB-</p>
+            <p class="blood-meta"><strong>Can receive from:</strong> AB-, A-, B-, O-</p>
+          </a>
+          <a href="/find-donors.html?bloodGroup=O%2B" class="blood-card">
+            <div class="blood-card-head">
+              <span class="blood-symbol">O+</span>
+              <span class="blood-count" data-group-count="O+">0 donors</span>
+            </div>
+            <p class="blood-meta"><strong>Can give to:</strong> O+, A+, B+, AB+</p>
+            <p class="blood-meta"><strong>Can receive from:</strong> O+, O-</p>
+          </a>
+          <a href="/find-donors.html?bloodGroup=O-" class="blood-card">
+            <div class="blood-card-head">
+              <span class="blood-symbol">O-</span>
+              <span class="blood-count" data-group-count="O-">0 donors</span>
+            </div>
+            <p class="blood-meta"><strong>Can give to:</strong> All blood groups</p>
+            <p class="blood-meta"><strong>Can receive from:</strong> O- only</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-kicker">How It Works</p>
+          <h2 class="section-title">Structured coordination that protects donor privacy</h2>
+          <p class="section-subtitle">Every match flows through consent verification and coordinator review rather than exposing personal contact details online.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <p class="step-number">01</p>
+            <h3 class="step-title">Search by blood group and location</h3>
+            <p class="step-desc">Filter registered, available donors by blood group, state, district, city, or area. Only privacy-preserving display names and availability are shown.</p>
+          </article>
+          <article class="step-card">
+            <p class="step-number">02</p>
+            <h3 class="step-title">Submit a secure contact request</h3>
+            <p class="step-desc">Provide hospital details and urgency level. Our backend checks donor consent and availability before recording the request for review.</p>
+          </article>
+          <article class="step-card">
+            <p class="step-number">03</p>
+            <h3 class="step-title">Coordinator connects willing donor</h3>
+            <p class="step-desc">An authorized coordinator reviews the request and notifies the donor, who decides whether to respond directly and complete screening at the hospital blood bank.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Latest Anonymized Blood Requests -->
+    <section class="section section-surface">
+      <div class="container">
+        <div class="section-header section-header-split">
+          <div class="section-header-split-copy">
+            <p class="section-kicker">Latest Blood Requests</p>
+            <h2 class="section-title">Active anonymized hospital requirements</h2>
+            <p class="section-subtitle">Patient names and requester phone numbers are never displayed publicly.</p>
+          </div>
+          <a href="/blood-request.html" class="btn btn-primary btn-sm">Submit Blood Request</a>
+        </div>
+
+        <div data-home-requests>
+          <div class="empty-state">
+            <h3>Checking active requests</h3>
+            <p>Fetching the latest anonymized blood requests.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Emergency Blood Donation Section -->
+    <section class="section">
+      <div class="container">
+        <div class="emergency-band">
+          <div>
+            <h2>Need blood urgently for a patient?</h2>
+            <p>Submit an emergency blood request with hospital location and required units so coordinators can prioritize matching donors immediately. In critical trauma emergencies, always coordinate simultaneously with the hospital blood bank.</p>
+          </div>
+          <div class="emergency-actions">
+            <a href="/blood-request.html" class="btn btn-primary">Post Emergency Request</a>
+            <a href="/contact.html" class="btn btn-outline-light">Contact & Helplines</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="/index.html" class="brand-mark mb-16">
+            <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <path d="M14 2.5C14 2.5 5 12.2 5 18.2C5 23.1 9 26.5 14 26.5C19 26.5 23 23.1 23 18.2C23 12.2 14 2.5 14 2.5Z" fill="#DC2626"/>
+              <path d="M14 13.5V21.5M10 17.5H18" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+            </svg>
+            <span>LIFESAVER</span>
+          </a>
+          <p class="section-subtitle" style="font-size:14px;">A privacy-first blood donor finder connecting patients, hospitals, and voluntary donors across India.</p>
+        </div>
+        <div>
+          <h3 class="footer-heading">Platform</h3>
+          <ul class="footer-list">
+            <li><a href="/find-donors.html">Find Donors</a></li>
+            <li><a href="/register-donor.html">Become a Donor</a></li>
+            <li><a href="/blood-request.html">Blood Requests</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Information</h3>
+          <ul class="footer-list">
+            <li><a href="/about.html">About Us</a></li>
+            <li><a href="/contact.html">Contact & Helplines</a></li>
+            <li><a href="/admin/login.html">Admin Login</a></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="footer-heading">Emergency Contact</h3>
+          <ul class="footer-list">
+            <li>National Emergency: 112</li>
+            <li>Ambulance: 108 / 102</li>
+            <li>Support: helpdesk@lifesaver.example</li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="footer-disclaimer"><strong>Medical Disclaimer:</strong> LIFESAVER does not certify or guarantee medical eligibility based on donor registration alone. All donors must undergo clinical screening, blood typing, and cross-matching performed by qualified medical professionals and a licensed hospital blood bank before donating.</p>
+      <div class="footer-bottom">
+        <span>© <span data-year></span> LIFESAVER Blood Donor Finder. All rights reserved.</span>
+        <span>Privacy-protected platform · No public exposure of personal contact details</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>

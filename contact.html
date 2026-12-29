@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact – LIFESAVER</title>
+  <meta name="description" content="Contact LIFESAVER coordinators, request record deletion, or access emergency blood bank helplines.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <script>try{var t=localStorage.getItem('lifesaver-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/index.html" class="brand-mark" aria-label="LIFESAVER Home">
+        <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M14 2.5C14 2.5 5 12.2 5 18.2C5 23.1 9 26.5 14 26.5C19 26.5 23 23.1 23 18.2C23 12.2 14 2.5 14 2.5Z" fill="#DC2626"/>
+          <path d="M14 13.5V21.5M10 17.5H18" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <span>LIFESAVER</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/index.html">Home</a>
+        <a href="/find-donors.html">Find Donors</a>
+        <a href="/register-donor.html">Become a Donor</a>
+        <a href="/blood-request.html">Blood Requests</a>
+        <a href="/about.html">About Us</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
+      <div class="header-action">
+        <button type="button" class="blood-lamp-btn" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"></button>
+        <a href="/admin/login.html" class="btn btn-secondary btn-sm">Admin Login</a>
+        <button type="button" class="mobile-menu-btn" data-mobile-toggle aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-nav" data-mobile-nav aria-label="Mobile navigation">
+      <a href="/index.html">Home</a>
+      <a href="/find-donors.html">Find Donors</a>
+      <a href="/register-donor.html">Become a Donor</a>
+      <a href="/blood-request.html">Blood Requests</a>
+      <a href="/about.html">About Us</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/admin/login.html">Admin Login</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <p class="section-kicker">Support &amp; Helplines</p>
+        <h1 class="page-title">Contact LIFESAVER</h1>
+        <p class="page-lead">Reach out for general inquiries, donor data updates, or permanent record deletion requests. For urgent patient blood needs, use the Blood Request form directly.</p>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="container">
+        <div class="contact-grid">
+          <div>
+            <div class="info-item">
+              <h3>Urgent Emergency Services (India)</h3>
+              <p>National Emergency Response: <strong>112</strong> · Ambulance: <strong>108</strong> / <strong>102</strong></p>
+            </div>
+            <div class="info-item">
+              <h3>Blood Request Desk</h3>
+              <p>Submit urgent requirements through the <a href="/blood-request.html" class="btn-link">Blood Requests form</a> so they are logged immediately in the coordinator queue.</p>
+            </div>
+            <div class="info-item">
+              <h3>Donor Record Updates &amp; Deletion</h3>
+              <p>Registered donors may request availability updates or permanent deletion of their record by sharing their Donor ID with our helpdesk.</p>
+            </div>
+            <div class="info-item">
+              <h3>Coordinator Helpdesk</h3>
+              <p>Email: helpdesk@lifesaver.example<br>Hours: Daily 8:00 AM – 10:00 PM IST</p>
+            </div>
+          </div>
+
+          <div class="form-panel">
+            <h2 class="form-section-title" style="margin-bottom:16px;">Send a General Message</h2>
+            <div id="contact-form-feedback" class="alert hidden" role="alert"></div>
+
+            <form id="contact-inquiry-form" class="form-grid" novalidate>
+              <div class="form-group full-width">
+                <label class="form-label" for="inq-name">Full Name <span class="req">*</span></label>
+                <input id="inq-name" name="fullName" type="text" class="form-control" required placeholder="Your name">
+              </div>
+              <div class="form-group full-width">
+                <label class="form-label" for="inq-email">Email Address <span class="req">*</span></label>
+                <input id="inq-email" name="email" type="email" class="form-control" required placeholder="you@example.com">
+              </div>
+              <div class="form-group full-width">
+                <label class="form-label" for="inq-topic">Topic</label>
+                <select id="inq-topic" name="topic" class="form-control">
+                  <option value="General Inquiry">General Inquiry</option>
+                  <option value="Donor Availability Update">Donor Availability Update</option>
+                  <option value="Data Deletion Request">Data Deletion Request</option>
+                  <option value="Hospital Partnership">Hospital / Blood Bank Partnership</option>
+                </select>
+              </div>
+              <div class="form-group full-width">
+                <label class="form-label" for="inq-message">Message <span class="req">*</span></label>
+                <textarea id="inq-message" name="message" class="form-control" required placeholder="Share your question or include your Donor ID for deletion requests"></textarea>
+              </div>
+              <div class="form-group full-width">
+                <button type="submit" class="btn btn-primary">Send Message</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;">
+        <span>© <span data-year></span> LIFESAVER Blood Donor Finder.</span>
+        <span>Privacy-protected coordination platform</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>

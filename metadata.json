@@ -1,0 +1,6 @@
+{
+  "name": "LIFESAVER – Blood Donor Finder",
+  "description": "Connect people who urgently need blood with eligible, consenting donors through a privacy-first platform powered by Google Sheets, Google Apps Script, and Vercel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

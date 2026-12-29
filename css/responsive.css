@@ -1,0 +1,257 @@
+/* ==========================================================================
+   LIFESAVER — Multi-Device Responsive Breakpoints
+   Large Desktop (1440px+) · Laptop (1025px–1366px) · Tablet (681px–1024px)
+   Mobile (320px–680px)
+   ========================================================================== */
+
+/* Large Desktop widescreen breathing room */
+@media (min-width: 1440px) {
+  :root {
+    --container-max: 1320px;
+  }
+}
+
+/* Compact Laptop */
+@media (max-width: 1200px) {
+  .nav-links {
+    gap: 16px;
+  }
+  .nav-links a {
+    font-size: 13.5px;
+  }
+  .filter-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .blood-group-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+/* Tablet & Small Laptop */
+@media (max-width: 1024px) {
+  .nav-links,
+  .header-action .btn {
+    display: none;
+  }
+
+  .mobile-menu-btn {
+    display: inline-flex;
+  }
+
+  .hero-grid,
+  .split-grid,
+  .form-layout,
+  .contact-grid,
+  .emergency-band {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-media {
+    min-height: 280px;
+    aspect-ratio: 16 / 10;
+  }
+
+  .kpi-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .kpi-item:nth-child(2n) {
+    border-right: none;
+  }
+
+  .kpi-item:nth-child(-n+2) {
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .blood-group-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .steps-grid,
+  .requests-list,
+  .donors-grid,
+  .values-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Phones (iPhone, Android, Phablet) */
+@media (max-width: 680px) {
+  :root {
+    --header-height: 60px;
+  }
+
+  .container {
+    padding: 0 16px;
+  }
+
+  .brand-mark {
+    font-size: 17px;
+    gap: 8px;
+  }
+
+  .brand-mark svg {
+    width: 24px;
+    height: 24px;
+  }
+
+  .header-action {
+    gap: 8px;
+  }
+
+  .section {
+    padding: 46px 0;
+  }
+
+  .hero {
+    padding: 28px 0 24px;
+  }
+
+  .hero-title {
+    font-size: clamp(1.85rem, 8.2vw, 2.25rem);
+  }
+
+  .hero-subtitle {
+    font-size: 15.5px;
+    margin-bottom: 22px;
+  }
+
+  .hero-actions {
+    flex-direction: column;
+  }
+
+  .hero-actions .btn {
+    width: 100%;
+    min-height: 48px;
+  }
+
+  .lifeline-divider {
+    margin-top: 18px;
+  }
+
+  .lifeline-svg {
+    width: 120px;
+  }
+
+  .kpi-strip {
+    grid-template-columns: repeat(2, 1fr);
+    margin-top: 24px;
+  }
+
+  .kpi-item {
+    padding: 18px 14px;
+  }
+
+  .filter-grid,
+  .form-grid,
+  .steps-grid,
+  .requests-list,
+  .donors-grid,
+  .values-grid,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .blood-group-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+
+  .blood-card {
+    padding: 16px;
+  }
+
+  .blood-symbol {
+    font-size: 24px;
+  }
+
+  .filter-footer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-footer > div {
+    width: 100%;
+  }
+
+  .filter-footer .btn {
+    flex: 1;
+  }
+
+  .form-panel,
+  .aside-panel,
+  .filter-bar,
+  .modal-dialog {
+    padding: 18px;
+  }
+
+  .form-actions .btn {
+    width: 100%;
+    min-height: 46px;
+  }
+
+  .emergency-band {
+    padding: 26px 20px;
+  }
+
+  .emergency-actions {
+    flex-direction: column;
+  }
+
+  .emergency-actions .btn {
+    width: 100%;
+    min-height: 46px;
+  }
+
+  .modal-backdrop {
+    padding: 12px;
+    align-items: flex-end;
+  }
+
+  .modal-dialog {
+    max-height: 88dvh;
+    border-radius: var(--radius-lg) var(--radius-lg) var(--radius-sm) var(--radius-sm);
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+  }
+}
+
+/* Compact small phones (e.g. 320px–380px) */
+@media (max-width: 390px) {
+  .blood-group-grid {
+    grid-template-columns: 1fr;
+  }
+  .kpi-strip {
+    grid-template-columns: 1fr;
+  }
+  .kpi-item {
+    border-right: none;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .kpi-item:last-child {
+    border-bottom: none;
+  }
+}
+
+/* Disable hover lift jitter on touch-only screens */
+@media (hover: none) {
+  .blood-card:hover,
+  .request-card:hover,
+  .donor-card:hover,
+  .step-card:hover,
+  .value-card:hover,
+  .btn-primary:hover,
+  .btn-secondary:hover {
+    transform: none;
+    box-shadow: none;
+  }
+  .blood-lamp-btn:hover .blood-lamp-svg {
+    animation: none;
+  }
+}

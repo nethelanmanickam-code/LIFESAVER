@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login – LIFESAVER</title>
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/admin.css">
+  <script>try{var t=localStorage.getItem('lifesaver-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body class="admin-body">
+  <main class="admin-auth-shell">
+    <div class="admin-auth-lamp">
+      <button type="button" class="blood-lamp-btn" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"></button>
+    </div>
+    <div class="admin-auth-card">
+      <a href="/index.html" class="admin-auth-brand" aria-label="Return to LIFESAVER homepage">
+        <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M14 2.5C14 2.5 5 12.2 5 18.2C5 23.1 9 26.5 14 26.5C19 26.5 23 23.1 23 18.2C23 12.2 14 2.5 14 2.5Z" fill="#DC2626"/>
+          <path d="M14 13.5V21.5M10 17.5H18" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <span>LIFESAVER Admin</span>
+      </a>
+
+      <h1 id="auth-title" class="admin-auth-title">Coordinator Sign In</h1>
+      <p id="auth-subtitle" class="admin-auth-subtitle">Sign in with your administrator credentials to manage donors and emergency requests.</p>
+
+      <div id="auth-config-note" class="alert hidden" role="status"></div>
+      <div id="admin-auth-feedback" class="alert hidden" role="alert"></div>
+
+      <!-- Standard Login Form -->
+      <form id="admin-login-form" class="form-grid" style="grid-template-columns:1fr;" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="login-email">Admin Email</label>
+          <input id="login-email" name="email" type="email" class="form-control" required autocomplete="username" placeholder="admin@example.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="login-password">Password</label>
+          <input id="login-password" name="password" type="password" class="form-control" required autocomplete="current-password" placeholder="Enter your password">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:6px;">Sign In</button>
+      </form>
+
+      <!-- First-Run Preview Setup Form (shown only when env credentials are unset) -->
+      <form id="admin-setup-form" class="form-grid hidden" style="grid-template-columns:1fr;" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="setup-email">Admin Email</label>
+          <input id="setup-email" name="email" type="email" class="form-control" required placeholder="coordinator@example.com">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="setup-password">Create Password (min. 10 characters)</label>
+          <input id="setup-password" name="password" type="password" class="form-control" required minlength="10" autocomplete="new-password" placeholder="Choose a strong password">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="setup-confirm">Confirm Password</label>
+          <input id="setup-confirm" name="confirmPassword" type="password" class="form-control" required minlength="10" autocomplete="new-password" placeholder="Re-enter password">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:6px;">Claim Admin Access</button>
+      </form>
+
+      <div class="mt-24" style="text-align:center;">
+        <a href="/index.html" class="btn-link" style="font-size:13px;">Return to public website</a>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="/js/admin.js"></script>
+</body>
+</html>

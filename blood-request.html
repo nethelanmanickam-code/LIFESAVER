@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Blood Requests – LIFESAVER</title>
+  <meta name="description" content="Submit an emergency blood request securely. Patient and requester details are never publicly exposed.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/responsive.css">
+  <script>try{var t=localStorage.getItem('lifesaver-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/index.html" class="brand-mark" aria-label="LIFESAVER Home">
+        <svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M14 2.5C14 2.5 5 12.2 5 18.2C5 23.1 9 26.5 14 26.5C19 26.5 23 23.1 23 18.2C23 12.2 14 2.5 14 2.5Z" fill="#DC2626"/>
+          <path d="M14 13.5V21.5M10 17.5H18" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <span>LIFESAVER</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="/index.html">Home</a>
+        <a href="/find-donors.html">Find Donors</a>
+        <a href="/register-donor.html">Become a Donor</a>
+        <a href="/blood-request.html">Blood Requests</a>
+        <a href="/about.html">About Us</a>
+        <a href="/contact.html">Contact</a>
+      </nav>
+      <div class="header-action">
+        <button type="button" class="blood-lamp-btn" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"></button>
+        <a href="/admin/login.html" class="btn btn-secondary btn-sm">Admin Login</a>
+        <button type="button" class="mobile-menu-btn" data-mobile-toggle aria-label="Toggle navigation menu" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+    <nav class="mobile-nav" data-mobile-nav aria-label="Mobile navigation">
+      <a href="/index.html">Home</a>
+      <a href="/find-donors.html">Find Donors</a>
+      <a href="/register-donor.html">Become a Donor</a>
+      <a href="/blood-request.html">Blood Requests</a>
+      <a href="/about.html">About Us</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/admin/login.html">Admin Login</a>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <section class="page-hero">
+      <div class="container">
+        <p class="section-kicker">Emergency Coordination</p>
+        <h1 class="page-title">Submit a Blood Request</h1>
+        <p class="page-lead">Request blood units urgently for a patient. Patient names and requester mobile numbers are stored privately for authorized coordinators only.</p>
+      </div>
+    </section>
+
+    <section class="section section-tight">
+      <div class="container">
+        <div class="form-layout">
+          <div class="form-panel">
+            <div id="request-feedback" class="alert hidden" role="alert"></div>
+
+            <form id="blood-request-form" class="form-grid" novalidate>
+              <h2 class="form-section-title">Patient &amp; Requester Details</h2>
+
+              <div class="form-group">
+                <label class="form-label" for="req-patient-name">Patient Name <span class="req">*</span></label>
+                <input id="req-patient-name" name="patientName" type="text" class="form-control" required maxlength="100" placeholder="Patient full name">
+                <span class="form-hint">Kept private; never displayed publicly.</span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="req-requester-name">Requester Name <span class="req">*</span></label>
+                <input id="req-requester-name" name="requesterName" type="text" class="form-control" required maxlength="100" placeholder="Family member / attendant name">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="req-requester-mobile">Requester Mobile Number <span class="req">*</span></label>
+                <input id="req-requester-mobile" name="requesterMobile" type="tel" class="form-control" required placeholder="10-digit Indian mobile number">
+                <span class="form-hint">Visible only to authorized coordinators.</span>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="req-emergency">Emergency Level <span class="req">*</span></label>
+                <select id="req-emergency" name="emergencyLevel" class="form-control" required>
+                  <option value="Normal">Normal</option>
+                  <option value="Urgent" selected>Urgent</option>
+                  <option value="Critical">Critical</option>
+                </select>
+              </div>
+
+              <hr class="form-divider">
+              <h2 class="form-section-title">Blood &amp; Hospital Information</h2>
+
+              <div class="form-group">
+                <label class="form-label" for="req-blood-group">Required Blood Group <span class="req">*</span></label>
+                <select id="req-blood-group" name="bloodGroup" class="form-control" required>
+                  <option value="">Select blood group</option>
+                  <option value="A+">A+</option>
+                  <option value="A-">A-</option>
+                  <option value="B+">B+</option>
+                  <option value="B-">B-</option>
+                  <option value="AB+">AB+</option>
+                  <option value="AB-">AB-</option>
+                  <option value="O+">O+</option>
+                  <option value="O-">O-</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="req-units">Required Units <span class="req">*</span></label>
+                <input id="req-units" name="requiredUnits" type="number" min="1" max="20" value="1" class="form-control" required>
+              </div>
+
+              <div class="form-group full-width">
+                <label class="form-label" for="req-hospital">Hospital Name <span class="req">*</span></label>
+                <input id="req-hospital" name="hospitalName" type="text" class="form-control" required maxlength="140" placeholder="Enter hospital name">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="req-city">Hospital City <span class="req">*</span></label>
+                <input id="req-city" name="hospitalCity" type="text" class="form-control" required maxlength="80" placeholder="Enter city">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="req-area">Hospital Area <span class="req">*</span></label>
+                <input id="req-area" name="hospitalArea" type="text" class="form-control" required maxlength="120" placeholder="Enter locality or area">
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" for="req-date">Required Date <span class="req">*</span></label>
+                <input id="req-date" name="requiredDate" type="date" class="form-control" required>
+              </div>
+
+              <div class="form-group full-width">
+                <label class="form-label" for="req-info">Additional Information <span class="opt">(optional)</span></label>
+                <textarea id="req-info" name="additionalInfo" class="form-control" maxlength="500" placeholder="Blood bank counter timings, requisition slip notes, or component type (whole blood / platelets / plasma)"></textarea>
+              </div>
+
+              <div class="form-group full-width">
+                <div class="checkbox-row">
+                  <input id="req-consent" name="consent" type="checkbox" required>
+                  <label for="req-consent">I confirm that this blood request is genuine and consent to LIFESAVER storing it securely. I understand only anonymized summary details (blood group, city, units, urgency, and required date) appear publicly.</label>
+                </div>
+              </div>
+
+              <div class="form-group full-width">
+                <div class="form-actions">
+                  <button type="submit" class="btn btn-primary">Submit Blood Request</button>
+                  <a href="/find-donors.html" class="btn btn-secondary">Search Available Donors</a>
+                </div>
+              </div>
+            </form>
+          </div>
+
+          <aside class="aside-panel">
+            <h3>What Happens Next</h3>
+            <ul>
+              <li>You receive a unique Request ID (for example, <span class="mono">REQ-20261228-XXXXXX</span>).</li>
+              <li>An anonymized entry appears under Latest Blood Requests so matching donors can respond.</li>
+              <li>Private patient details and mobile numbers remain restricted to the admin dashboard.</li>
+            </ul>
+            <h3>Direct Emergency Guidance</h3>
+            <p>For immediate life-threatening emergencies, always coordinate simultaneously with the hospital blood bank, regional blood transfusion services, or emergency services (<strong>112</strong> / <strong>108</strong>).</p>
+            <div class="disclaimer-box">
+              <strong>Hospital Verification:</strong> All blood donations and transfusions require cross-matching and medical clearance performed exclusively by a licensed blood bank.
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;">
+        <span>© <span data-year></span> LIFESAVER Blood Donor Finder.</span>
+        <span>Patient &amp; requester phone numbers are never publicly exposed</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/main.js"></script>
+  <script type="module" src="/js/requests.js"></script>
+</body>
+</html>

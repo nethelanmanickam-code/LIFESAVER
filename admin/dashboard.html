@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard – LIFESAVER</title>
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/admin.css">
+  <script>try{var t=localStorage.getItem('lifesaver-theme');if(t==='dark'||(!t&&window.matchMedia('(prefers-color-scheme:dark)').matches))document.documentElement.setAttribute('data-theme','dark');}catch(e){}</script>
+</head>
+<body class="admin-body">
+  <div class="admin-shell" data-admin-dashboard>
+    <aside class="admin-sidebar" data-admin-sidebar>
+      <a href="/admin/dashboard.html" class="admin-sidebar-brand">
+        <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M14 2.5C14 2.5 5 12.2 5 18.2C5 23.1 9 26.5 14 26.5C19 26.5 23 23.1 23 18.2C23 12.2 14 2.5 14 2.5Z" fill="#DC2626"/>
+          <path d="M14 13.5V21.5M10 17.5H18" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+        <span>LIFESAVER</span>
+      </a>
+      <nav class="admin-nav" aria-label="Admin navigation">
+        <a href="/admin/dashboard.html" class="active">Dashboard</a>
+        <a href="/admin/donors.html">Donors</a>
+        <a href="/admin/requests.html">Blood &amp; Contact Requests</a>
+        <a href="/index.html">View Public Site</a>
+      </nav>
+      <div class="admin-sidebar-footer">
+        <span class="admin-user-label" data-admin-email>Admin</span>
+        <button type="button" class="btn btn-outline-light btn-sm" data-admin-logout style="width:100%;">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <button type="button" class="admin-mobile-toggle" data-admin-sidebar-toggle aria-label="Toggle admin navigation">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+              <line x1="3" y1="12" x2="21" y2="12"></line>
+              <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+          </button>
+          <h1 class="admin-topbar-title">Dashboard &amp; Reports</h1>
+        </div>
+        <div class="admin-topbar-actions">
+          <button type="button" class="blood-lamp-btn" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"></button>
+          <button type="button" class="btn btn-secondary btn-sm" data-refresh-dashboard>Refresh</button>
+          <a href="/api/admin?action=exportCsv&type=donors" class="btn btn-primary btn-sm">Export Donors CSV</a>
+        </div>
+      </header>
+
+      <main class="admin-content">
+        <div id="backend-mode-banner" class="alert hidden" role="status"></div>
+        <div id="dashboard-error-banner" class="alert hidden" role="alert"></div>
+
+        <section class="admin-kpi-grid" aria-label="Key metrics">
+          <article class="admin-kpi-card">
+            <p class="admin-kpi-label">Total Registered Donors</p>
+            <p class="admin-kpi-value" data-dash-stat="totalDonors">0</p>
+          </article>
+          <article class="admin-kpi-card">
+            <p class="admin-kpi-label">Available Donors</p>
+            <p class="admin-kpi-value" data-dash-stat="availableDonors">0</p>
+          </article>
+          <article class="admin-kpi-card">
+            <p class="admin-kpi-label">Temporarily Unavailable</p>
+            <p class="admin-kpi-value" data-dash-stat="unavailableDonors">0</p>
+          </article>
+          <article class="admin-kpi-card">
+            <p class="admin-kpi-label">Total Blood Requests</p>
+            <p class="admin-kpi-value" data-dash-stat="totalBloodRequests">0</p>
+          </article>
+          <article class="admin-kpi-card">
+            <p class="admin-kpi-label">Pending Requests</p>
+            <p class="admin-kpi-value" data-dash-stat="pendingRequests">0</p>
+          </article>
+          <article class="admin-kpi-card">
+            <p class="admin-kpi-label">Fulfilled Requests</p>
+            <p class="admin-kpi-value" data-dash-stat="fulfilledRequests">0</p>
+          </article>
+        </section>
+
+        <div class="reports-grid">
+          <section class="admin-panel">
+            <div class="admin-panel-head">
+              <h2 class="admin-panel-title">Blood Group Distribution</h2>
+              <span class="text-muted" style="font-size:12px;">Active registered donors</span>
+            </div>
+            <div class="admin-panel-body">
+              <div id="blood-group-distribution" class="dist-list"></div>
+            </div>
+          </section>
+
+          <section class="admin-panel">
+            <div class="admin-panel-head">
+              <h2 class="admin-panel-title">Contact Requests Summary</h2>
+              <a href="/admin/requests.html" class="btn-link" style="font-size:13px;">Manage</a>
+            </div>
+            <div class="admin-panel-body">
+              <div class="info-item">
+                <h3 class="mono" style="font-size:24px;" data-dash-stat="totalContactRequests">0</h3>
+                <p>Total contact requests submitted</p>
+              </div>
+              <div class="info-item" style="border-bottom:none;">
+                <h3 class="mono" style="font-size:24px;" data-dash-stat="pendingContactRequests">0</h3>
+                <p>Awaiting coordinator review</p>
+              </div>
+              <div class="mt-16">
+                <a href="/api/admin?action=exportCsv&type=requests" class="btn btn-secondary btn-sm">Export Requests CSV</a>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <div class="reports-grid">
+          <section class="admin-panel">
+            <div class="admin-panel-head">
+              <h2 class="admin-panel-title">City-Wise Donor Statistics</h2>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>City</th>
+                    <th style="text-align:right;">Registered Donors</th>
+                  </tr>
+                </thead>
+                <tbody id="city-report-body">
+                  <tr><td colspan="2" class="text-muted">Loading...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="admin-panel">
+            <div class="admin-panel-head">
+              <h2 class="admin-panel-title">Monthly Registration Statistics</h2>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Month</th>
+                    <th style="text-align:right;">New Donors</th>
+                  </tr>
+                </thead>
+                <tbody id="monthly-report-body">
+                  <tr><td colspan="2" class="text-muted">Loading...</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="/js/admin.js"></script>
+</body>
+</html>

@@ -14,20 +14,52 @@ import { BLOOD_GROUPS, normalizeIndianMobile } from './security.js';
 
 const previewRecords = [];
 
-function getAppsScriptConfig() {
-  const url = (process.env.GOOGLE_SCRIPT_URL || '').trim();
-  const secret = (process.env.GOOGLE_SCRIPT_SECRET || '').trim();
-  if (!url || !secret) return null;
+function stripWrappingQuotes(value) {
+  const s = String(value || '').trim();
+  if ((s.startsWith('"') && s.endsWith('"')) || (s.startsWith("'") && s.endsWith("'"))) {
+    return s.slice(1, -1).trim();
+  }
+  return s;
+}
+
+function getAppsScriptConfigState() {
+  const url = stripWrappingQuotes(process.env.GOOGLE_SCRIPT_URL);
+  const secret = stripWrappingQuotes(process.env.GOOGLE_SCRIPT_SECRET);
+
+  if (!url && !secret) {
+    return {
+      config: null,
+      error: 'Google Sheets backend is not configured. Both GOOGLE_SCRIPT_URL and GOOGLE_SCRIPT_SECRET are missing in this deployment. Add them in Vercel Project Settings → Environment Variables (for Production and Preview) and Redeploy.'
+    };
+  }
+  if (!url) {
+    return {
+      config: null,
+      error: 'GOOGLE_SCRIPT_URL is missing in this deployment environment. Add it in Vercel Project Settings → Environment Variables and Redeploy.'
+    };
+  }
+  if (!secret) {
+    return {
+      config: null,
+      error: 'GOOGLE_SCRIPT_SECRET is missing in this deployment environment (verify the exact variable name GOOGLE_SCRIPT_SECRET) and Redeploy.'
+    };
+  }
   try {
     const parsed = new URL(url);
-    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return null;
-    if (!parsed.hostname.endsWith('script.google.com') && !parsed.hostname.endsWith('googleusercontent.com')) {
-      return null;
+    if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') {
+      return { config: null, error: 'GOOGLE_SCRIPT_URL must start with https://.' };
     }
-    return { url: parsed.toString(), secret };
+    if (!parsed.hostname.endsWith('script.google.com') && !parsed.hostname.endsWith('googleusercontent.com')) {
+      return { config: null, error: 'GOOGLE_SCRIPT_URL must point to your deployed script.google.com Web App URL.' };
+    }
+    return { config: { url: parsed.toString(), secret }, error: null };
   } catch {
-    return null;
+    return { config: null, error: 'GOOGLE_SCRIPT_URL is not a valid URL. Paste the full https://script.google.com/macros/s/.../exec link.' };
   }
+}
+
+function getAppsScriptConfig() {
+  return getAppsScriptConfigState().config;
 }
 
 export function getBackendMode() {
@@ -479,7 +511,8 @@ export async function executeStoreAction(action, data = {}) {
     return { ...result, backendMode: 'google_sheets' };
   }
   if (mode === 'unconfigured') {
-    const err = new Error('Google Sheets backend is not configured. Set GOOGLE_SCRIPT_URL and GOOGLE_SCRIPT_SECRET in environment variables.');
+    const { error } = getAppsScriptConfigState();
+    const err = new Error(error || 'Google Sheets backend is not configured. Set GOOGLE_SCRIPT_URL and GOOGLE_SCRIPT_SECRET in environment variables.');
     err.statusCode = 503;
     throw err;
   }
